@@ -1,5 +1,5 @@
 // Bump RELEASE every time the application shell changes.
-const RELEASE='1.0-rc3';
+const RELEASE='1.0-rc4-r2';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='hibi-shell:'+ROOT.pathname+':';
 const CACHE=PREFIX+RELEASE;

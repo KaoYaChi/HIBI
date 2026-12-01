@@ -23,3 +23,15 @@ Chromium + Playwright 已嘗試啟動本機 HTTP 站點，導覽遭 ERR_BLOCKED_
 
 ## 已知限制
 短 PIN 離線攻擊、背景寫入及截圖時機不可保證；點陣 PDF 不能搜尋文字、依賴系統字型，可能耗用較多記憶體；多分頁同時編輯未支援；備份保存由使用者確認；未實際部署。候選版僅使用測試資料。
+
+## RC4 增量測試
+- Node 語法檢查：index.html 內嵌腳本、rc3.js、sw.js 通過。
+- 模擬測試：專屬儲存鍵清除且保留無關鍵、資料庫刪除 blocked / success / error 回呼通過。
+- 尚未執行真實 IndexedDB 刪除、多分頁競態、Safari / iPhone 主畫面 App 及離線更新的端到端測試。請以測試資料驗收。
+
+## RC4（修訂 2）本次實測
+- Node --check：index.html 內嵌 JavaScript、rc3.js、sw.js 通過。
+- Node WebCrypto + 模擬原子交易與對話框回呼：錯誤 PIN 拒絕停用、停用無備份提示、模擬轉換失敗保留加密資料、儲存失敗阻擋停用、正確密碼轉換明文並保留中文內容及外觀設定、密碼短語重新加密（資料層）、錯誤密碼或文字拒絕清除、安全設定不同拒絕清除、正確密碼及文字才授權、未啟用時跳過密碼。上述九組檢查通過。模擬清除只驗證授權，未真實刪除 IndexedDB。
+- Playwright + Chromium 測試路由 https://hibi.test/hibi/ 導覽遭 ERR_BLOCKED_BY_ADMINISTRATOR，未進入 UI 測試。
+- 待驗收：真實 IndexedDB 原子轉換及回滾、密碼開關與復原金鑰 UI、備份入口、實際刪除及 reload、同版／舊版多分頁競態、Service Worker 更新與離線、iPhone Safari / 主畫面 App。不得視為已通過。
+- 安全提醒：多分頁同時編輯不支援，舊版分頁不具新版安全設定比對；操作前關閉其他 HIBI 分頁。未執行獨立安全審計。
